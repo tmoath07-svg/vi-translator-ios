@@ -20,7 +20,7 @@ env:
 
 jobs:
   core:
-    runs-on: macos-15-xlarge
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
@@ -59,7 +59,7 @@ jobs:
           retention-days: 3
 
   chiaki:
-    runs-on: macos-15-xlarge
+    runs-on: macos-15-intel
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
@@ -99,7 +99,7 @@ jobs:
 
   app:
     needs: [core, chiaki]
-    runs-on: macos-15-xlarge
+    runs-on: macos-15-intel
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
@@ -134,7 +134,6 @@ jobs:
 
       - name: The app for iPhones and iPads (unsigned)
         run: |
-          # (a tag's build, for release.yml: the app carries the tag's version)
           VERSION_ARGS=()
           if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
             V="${GITHUB_REF#refs/tags/v}"
