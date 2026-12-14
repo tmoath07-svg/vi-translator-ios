@@ -15,7 +15,7 @@ SRC="${VIT_CORE_DIR:-}"
 if [ -z "$SRC" ]; then
   SRC="$ROOT/native/build/core-src"
   if [ ! -d "$SRC/.git" ]; then
-    git clone --quiet https://github.com/vi-translator/vi-translator-client-core.git "$SRC"
+    git clone --quiet https://github.com/tmoath07-svg/vi-translator-client-core.git "$SRC"
   fi
   git -C "$SRC" fetch --quiet origin "$REF" 2>/dev/null || git -C "$SRC" fetch --quiet origin
   git -C "$SRC" checkout --quiet "$REF"
