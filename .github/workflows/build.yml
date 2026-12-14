@@ -20,7 +20,7 @@ env:
 
 jobs:
   core:
-    runs-on: macos-15
+    runs-on: macos-15-xlarge
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
@@ -59,7 +59,7 @@ jobs:
           retention-days: 3
 
   chiaki:
-    runs-on: macos-15
+    runs-on: macos-15-xlarge
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
@@ -99,7 +99,7 @@ jobs:
 
   app:
     needs: [core, chiaki]
-    runs-on: macos-15
+    runs-on: macos-15-xlarge
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
